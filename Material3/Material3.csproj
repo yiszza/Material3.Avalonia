@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>preview</LangVersion>
+    <RootNamespace>Material3</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.10" />
+    <PackageReference Include="Avalonia.Skia" Version="11.3.10" />
+    <PackageReference Include="Bdziam.DynamicColor" Version="0.0.11" />
+    <PackageReference Include="Svg.Controls.Skia.Avalonia" Version="11.3.9.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Assists\" />
+    <Folder Include="Extensions\" />
+    <Folder Include="Interactions\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Material3.Generator\Material3.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

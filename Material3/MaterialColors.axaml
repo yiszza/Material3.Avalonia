@@ -1,0 +1,62 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="PrimaryColor">#FFFFFF</Color>
+    <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
+    <Color x:Key="PrimaryContainerColor">#FFFFFF</Color>
+    <Color x:Key="OnPrimaryContainerColor">#FFFFFF</Color>
+    <Color x:Key="SecondaryColor">#FFFFFF</Color>
+    <Color x:Key="OnSecondaryColor">#FFFFFF</Color>
+    <Color x:Key="SecondaryContainerColor">#FFFFFF</Color>
+    <Color x:Key="OnSecondaryContainerColor">#FFFFFF</Color>
+    <Color x:Key="TertiaryColor">#FFFFFF</Color>
+    <Color x:Key="OnTertiaryColor">#FFFFFF</Color>
+    <Color x:Key="TertiaryContainerColor">#FFFFFF</Color>
+    <Color x:Key="OnTertiaryContainerColor">#FFFFFF</Color>
+    <Color x:Key="ErrorColor">#FFFFFF</Color>
+    <Color x:Key="OnErrorColor">#FFFFFF</Color>
+    <Color x:Key="ErrorContainerColor">#FFFFFF</Color>
+    <Color x:Key="OnErrorContainerColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+    <Color x:Key="OnSurfaceColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceVariantColor">#FFFFFF</Color>
+    <Color x:Key="OnSurfaceVariantColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceContainerHighestColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceContainerHighColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceContainerColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceContainerLowColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceContainerLowestColor">#FFFFFF</Color>
+    <Color x:Key="InverseSurfaceColor">#FFFFFF</Color>
+    <Color x:Key="InverseOnSurfaceColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceTintColor">#FFFFFF</Color>
+    <Color x:Key="OutlineColor">#FFFFFF</Color>
+    <Color x:Key="OutlineVariantColor">#FFFFFF</Color>
+    <Color x:Key="PrimaryFixedColor">#FFFFFF</Color>
+    <Color x:Key="OnPrimaryFixedColor">#FFFFFF</Color>
+    <Color x:Key="PrimaryFixedDimColor">#FFFFFF</Color>
+    <Color x:Key="OnPrimaryFixedVariantColor">#FFFFFF</Color>
+    <Color x:Key="InversePrimaryColor">#FFFFFF</Color>
+    <Color x:Key="SecondaryFixedColor">#FFFFFF</Color>
+    <Color x:Key="OnSecondaryFixedColor">#FFFFFF</Color>
+    <Color x:Key="SecondaryFixedDimColor">#FFFFFF</Color>
+    <Color x:Key="OnSecondaryFixedVariantColor">#FFFFFF</Color>
+    <Color x:Key="TertiaryFixedColor">#FFFFFF</Color>
+    <Color x:Key="OnTertiaryFixedColor">#FFFFFF</Color>
+    <Color x:Key="TertiaryFixedDimColor">#FFFFFF</Color>
+    <Color x:Key="OnTertiaryFixedVariantColor">#FFFFFF</Color>
+    <Color x:Key="BackgroundColor">#FFFFFF</Color>
+    <Color x:Key="OnBackgroundColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceBrightColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceDimColor">#FFFFFF</Color>
+    <Color x:Key="ScrimColor">#FFFFFF</Color>
+    <Color x:Key="ShadowColor">#FFFFFF</Color>
+
+    <SolidColorBrush
+        x:Key="ButtonOnDisabledBackgroundBrush"
+        Opacity="0.1"
+        Color="{DynamicResource OnSurfaceColor}" />
+    <SolidColorBrush
+        x:Key="ButtonOnDisabledForegroundBrush"
+        Opacity="0.38"
+        Color="{DynamicResource OnSurfaceColor}" />
+
+</ResourceDictionary>

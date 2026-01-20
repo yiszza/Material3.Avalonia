@@ -1,0 +1,206 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:components="using:Material3.Components"
+    xmlns:primitives="using:Material3.Primitives">
+
+    <ControlTheme x:Key="{x:Type components:Chip}" TargetType="components:Chip">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="ClipToBounds" Value="false" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="ElevationColor" Value="{DynamicResource SurfaceTintColor}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="8,0,8,0" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <CornerRadiusTransition Property="CornerRadius" Duration="0:0:0.09" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    x:Name="PART_Container"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+
+                    <Grid>
+                        <primitives:StateLayer
+                            x:Name="PART_StateLayer"
+                            Grid.Column="0"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Elevation="{TemplateBinding Elevation}"
+                            ElevationColor="{TemplateBinding ElevationColor}"
+                            StateColor="{TemplateBinding StateLayerColor}" />
+
+                        <Decorator Grid.Column="0" Padding="{TemplateBinding Padding}">
+                            <StackPanel
+                                x:Name="PART_Panel"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <components:TintIcon
+                                    x:Name="PART_LeadingIcon"
+                                    Width="18"
+                                    Height="18"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Fill="{TemplateBinding LeadingIconBrush}"
+                                    IsHitTestVisible="False"
+                                    IsVisible="{Binding $self.Source, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    Source="{TemplateBinding LeadingIconSource}" />
+
+                                <Control IsVisible="{Binding #PART_LeadingIcon.Source, Converter={x:Static ObjectConverters.IsNull}}" />
+
+                                <ContentPresenter
+                                    x:Name="PART_Content"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding Content}"
+                                    FontSize="{TemplateBinding FontSize}"
+                                    Foreground="{TemplateBinding Foreground}"
+                                    IsHitTestVisible="False" />
+
+                                <Control IsVisible="{Binding #PART_TrailingIcon.Source, Converter={x:Static ObjectConverters.IsNull}}" />
+
+                                <components:TintIcon
+                                    x:Name="PART_TrailingIcon"
+                                    Width="18"
+                                    Height="18"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Fill="{TemplateBinding TrailingIconBrush}"
+                                    IsHitTestVisible="False"
+                                    IsVisible="{Binding $self.Source, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    Source="{TemplateBinding TrailingIconSource}" />
+                            </StackPanel>
+                        </Decorator>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <!--  Variant  -->
+        <Style Selector="^[Variant=Assist]">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="LeadingIconBrush" Value="{DynamicResource PrimaryColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceColor}" />
+        </Style>
+
+        <Style Selector="^[Variant=AssistElevated]">
+            <Setter Property="Elevation" Value="Level1" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceContainerLowColor}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="LeadingIconBrush" Value="{DynamicResource PrimaryColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceColor}" />
+
+            <Style Selector="^:pointerover">
+                <Setter Property="Elevation" Value="Level2" />
+            </Style>
+        </Style>
+
+        <Style Selector="^[Variant=Filter]">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariantColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="LeadingIconBrush" Value="{DynamicResource PrimaryColor}" />
+            <Setter Property="TrailingIconBrush" Value="{DynamicResource OnSurfaceVariantColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceVariantColor}" />
+        </Style>
+
+        <Style Selector="^[Variant=FilterElevated]">
+            <Setter Property="Elevation" Value="Level1" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceContainerLowColor}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariantColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="LeadingIconBrush" Value="{DynamicResource OnSecondaryContainerColor}" />
+            <Setter Property="TrailingIconBrush" Value="{DynamicResource OnSecondaryContainerColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceVariantColor}" />
+
+            <Style Selector="^:pointerover">
+                <Setter Property="Elevation" Value="Level2" />
+            </Style>
+        </Style>
+
+        <Style Selector="^[Variant=Input]">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariantColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="LeadingIconBrush" Value="{DynamicResource OnSurfaceVariantColor}" />
+            <Setter Property="TrailingIconBrush" Value="{DynamicResource OnSurfaceVariantColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceVariantColor}" />
+        </Style>
+
+        <Style Selector="^[Variant=Suggestion]">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariantColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="LeadingIconBrush" Value="{DynamicResource PrimaryColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceVariantColor}" />
+        </Style>
+
+        <Style Selector="^[Variant=SuggestionElevated]">
+            <Setter Property="Elevation" Value="Level1" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceContainerLowColor}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariantColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="LeadingIconBrush" Value="{DynamicResource PrimaryColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceVariantColor}" />
+        </Style>
+
+
+        <Style Selector="^:checked">
+            <Style Selector="^[Variant=Filter]">
+                <Setter Property="Background" Value="{DynamicResource SecondaryContainerColor}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainerColor}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="LeadingIconBrush" Value="{DynamicResource OnSecondaryContainerColor}" />
+                <Setter Property="StateLayerColor" Value="{DynamicResource OnSecondaryContainerColor}" />
+                <Setter Property="LeadingIconSource" Value="M 0,-960 M 960,0 M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z" />
+
+                <Style Selector="^:pointerover">
+                    <Setter Property="Elevation" Value="Level1" />
+                </Style>
+            </Style>
+
+            <Style Selector="^[Variant=FilterElevated]">
+                <Setter Property="Elevation" Value="Level1" />
+                <Setter Property="Background" Value="{DynamicResource SecondaryContainerColor}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainerColor}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="LeadingIconBrush" Value="{DynamicResource OnSecondaryContainerColor}" />
+                <Setter Property="StateLayerColor" Value="{DynamicResource OnSecondaryContainerColor}" />
+                <Setter Property="LeadingIconSource" Value="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z M 0,-960 M 960,0" />
+
+                <Style Selector="^:pointerover">
+                    <Setter Property="Elevation" Value="Level2" />
+                </Style>
+            </Style>
+
+            <Style Selector="^[Variant=Input]">
+                <Setter Property="Background" Value="{DynamicResource SecondaryContainerColor}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainerColor}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="LeadingIconBrush" Value="{DynamicResource PrimaryColor}" />
+                <Setter Property="TrailingIconBrush" Value="{DynamicResource OnSecondaryContainerColor}" />
+                <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceVariantColor}" />
+            </Style>
+        </Style>
+
+    </ControlTheme>
+</ResourceDictionary>

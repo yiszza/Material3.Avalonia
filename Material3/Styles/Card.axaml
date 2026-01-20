@@ -1,0 +1,90 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:components="using:Material3.Components"
+    xmlns:primitives="using:Material3.Primitives">
+
+    <ControlTheme x:Key="{x:Type components:Card}" TargetType="components:Card">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="ElevationColor" Value="{DynamicResource SurfaceTintColor}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    x:Name="PART_Container"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid>
+                        <primitives:StateLayer
+                            x:Name="PART_StateLayer"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Elevation="{TemplateBinding Elevation}"
+                            ElevationColor="{TemplateBinding ElevationColor}"
+                            StateColor="{TemplateBinding StateLayerColor}" />
+
+                        <ContentPresenter
+                            x:Name="PART_Content"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Content="{TemplateBinding Content}"
+                            FontSize="{TemplateBinding FontSize}"
+                            Foreground="{TemplateBinding Foreground}" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <!--  Variant  -->
+        <Style Selector="^[Variant=Filled]">
+            <Setter Property="Background" Value="{DynamicResource SurfaceContainerHighestColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceColor}" />
+            <Style Selector="^:pointerover">
+                <Setter Property="Elevation" Value="Level1" />
+            </Style>
+        </Style>
+        <Style Selector="^[Variant=Elevated]">
+            <Setter Property="Elevation" Value="Level1" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceContainerLowColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceColor}" />
+            <Style Selector="^:pointerover">
+                <Setter Property="Elevation" Value="Level2" />
+            </Style>
+        </Style>
+        <Style Selector="^[Variant=Outlined]">
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceColor}" />
+            <Style Selector="^:pointerover">
+                <Setter Property="Elevation" Value="Level1" />
+            </Style>
+        </Style>
+
+        <!--  Elevation  -->
+        <Style Selector="^[Elevation=Level0] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level0}" />
+        </Style>
+        <Style Selector="^[Elevation=Level1] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level1}" />
+        </Style>
+        <Style Selector="^[Elevation=Level2] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level2}" />
+        </Style>
+        <Style Selector="^[Elevation=Level3] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level3}" />
+        </Style>
+        <Style Selector="^[Elevation=Level4] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level4}" />
+        </Style>
+        <Style Selector="^[Elevation=Level5] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level5}" />
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

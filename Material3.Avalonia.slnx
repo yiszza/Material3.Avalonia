@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Material3.Generator/Material3.Generator.csproj" />
+  <Project Path="Material3.SampleApp/Material3.SampleApp.csproj" />
+  <Project Path="Material3/Material3.csproj" />
+</Solution>

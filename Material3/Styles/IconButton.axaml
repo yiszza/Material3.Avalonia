@@ -1,0 +1,302 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:components="using:Material3.Components"
+    xmlns:primitives="using:Material3.Primitives">
+
+    <ControlTheme x:Key="{x:Type components:IconButton}" TargetType="components:IconButton">
+        <Setter Property="ClipToBounds" Value="false" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <CornerRadiusTransition Property="CornerRadius" Duration="0:0:0.09" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    x:Name="PART_Container"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid>
+                        <primitives:StateLayer
+                            x:Name="PART_StateLayer"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Elevation="{TemplateBinding Elevation}"
+                            ElevationColor="{TemplateBinding ElevationColor}"
+                            StateColor="{TemplateBinding StateLayerColor}" />
+                        <Decorator Padding="{TemplateBinding Padding}">
+                            <components:TintIcon
+                                x:Name="PART_Icon"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{TemplateBinding Foreground}"
+                                IsHitTestVisible="False"
+                                Source="{TemplateBinding IconSource}" />
+                        </Decorator>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <!--  Variant  -->
+        <Style Selector="^[Variant=Filled]">
+            <Setter Property="Background" Value="{DynamicResource PrimaryColor}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnPrimaryColor}" />
+        </Style>
+
+        <Style Selector="^[Variant=Tonal]">
+            <Setter Property="Background" Value="{DynamicResource SecondaryContainerColor}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainerColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSecondaryContainerColor}" />
+        </Style>
+        <Style Selector="^[Variant=Outlined]">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantColor}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariantColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceVariantColor}" />
+
+            <Style Selector="^[Size=ExtraSmall]">
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+            <Style Selector="^[Size=Small]">
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+            <Style Selector="^[Size=Medium]">
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+            <Style Selector="^[Size=Large]">
+                <Setter Property="BorderThickness" Value="2" />
+            </Style>
+            <Style Selector="^[Size=ExtraLarge]">
+                <Setter Property="BorderThickness" Value="3" />
+            </Style>
+        </Style>
+        <Style Selector="^[Variant=Standard]">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariantColor}" />
+            <Setter Property="StateLayerColor" Value="{DynamicResource OnSurfaceVariantColor}" />
+        </Style>
+
+        <!--  size  -->
+        <Style Selector="^[Size=ExtraSmall]">
+            <Setter Property="Height" Value="32" />
+
+            <Style Selector="^[WidthVariant=Default]">
+                <Setter Property="Width" Value="32" />
+            </Style>
+            <Style Selector="^[WidthVariant=Narrow]">
+                <Setter Property="Width" Value="28" />
+            </Style>
+            <Style Selector="^[WidthVariant=Wide]">
+                <Setter Property="Width" Value="40" />
+            </Style>
+
+            <Style Selector="^ /template/ components|TintIcon#PART_Icon">
+                <Setter Property="Width" Value="20" />
+                <Setter Property="Height" Value="20" />
+            </Style>
+        </Style>
+
+        <Style Selector="^[Size=Small]">
+            <Setter Property="Height" Value="40" />
+
+            <Style Selector="^[WidthVariant=Default]">
+                <Setter Property="Width" Value="40" />
+            </Style>
+            <Style Selector="^[WidthVariant=Narrow]">
+                <Setter Property="Width" Value="32" />
+            </Style>
+            <Style Selector="^[WidthVariant=Wide]">
+                <Setter Property="Width" Value="52" />
+            </Style>
+
+            <Style Selector="^ /template/ components|TintIcon#PART_Icon">
+                <Setter Property="Width" Value="24" />
+                <Setter Property="Height" Value="24" />
+            </Style>
+        </Style>
+        <Style Selector="^[Size=Medium]">
+            <Setter Property="Height" Value="56" />
+
+            <Style Selector="^[WidthVariant=Default]">
+                <Setter Property="Width" Value="56" />
+            </Style>
+            <Style Selector="^[WidthVariant=Narrow]">
+                <Setter Property="Width" Value="48" />
+            </Style>
+            <Style Selector="^[WidthVariant=Wide]">
+                <Setter Property="Width" Value="72" />
+            </Style>
+
+            <Style Selector="^ /template/ components|TintIcon#PART_Icon">
+                <Setter Property="Width" Value="24" />
+                <Setter Property="Height" Value="24" />
+            </Style>
+        </Style>
+        <Style Selector="^[Size=Large]">
+            <Setter Property="Height" Value="96" />
+
+            <Style Selector="^[WidthVariant=Default]">
+                <Setter Property="Width" Value="96" />
+            </Style>
+            <Style Selector="^[WidthVariant=Narrow]">
+                <Setter Property="Width" Value="64" />
+            </Style>
+            <Style Selector="^[WidthVariant=Wide]">
+                <Setter Property="Width" Value="128" />
+            </Style>
+
+            <Style Selector="^ /template/ components|TintIcon#PART_Icon">
+                <Setter Property="Width" Value="32" />
+                <Setter Property="Height" Value="32" />
+            </Style>
+        </Style>
+
+        <Style Selector="^[Size=ExtraLarge]">
+            <Setter Property="Height" Value="136" />
+
+            <Style Selector="^[WidthVariant=Default]">
+                <Setter Property="Width" Value="136" />
+            </Style>
+            <Style Selector="^[WidthVariant=Narrow]">
+                <Setter Property="Width" Value="104" />
+            </Style>
+            <Style Selector="^[WidthVariant=Wide]">
+                <Setter Property="Width" Value="184" />
+            </Style>
+
+            <Style Selector="^ /template/ components|TintIcon#PART_Icon">
+                <Setter Property="Width" Value="40" />
+                <Setter Property="Height" Value="40" />
+            </Style>
+        </Style>
+
+        <!--  Shape  -->
+        <Style Selector="^[Shape=Round]">
+            <Style Selector="^[Size=ExtraSmall]">
+                <Style Selector="^[WidthVariant=Default]">
+                    <Setter Property="CornerRadius" Value="20" />
+                </Style>
+                <Style Selector="^[WidthVariant=Narrow]">
+                    <Setter Property="CornerRadius" Value="16" />
+                </Style>
+                <Style Selector="^[WidthVariant=Wide]">
+                    <Setter Property="CornerRadius" Value="20" />
+                </Style>
+            </Style>
+
+            <Style Selector="^[Size=Small]">
+                <Style Selector="^[WidthVariant=Default]">
+                    <Setter Property="CornerRadius" Value="20" />
+                </Style>
+                <Style Selector="^[WidthVariant=Narrow]">
+                    <Setter Property="CornerRadius" Value="16" />
+                </Style>
+                <Style Selector="^[WidthVariant=Wide]">
+                    <Setter Property="CornerRadius" Value="20" />
+                </Style>
+            </Style>
+
+            <Style Selector="^[Size=Medium]">
+                <Style Selector="^[WidthVariant=Default]">
+                    <Setter Property="CornerRadius" Value="28" />
+                </Style>
+                <Style Selector="^[WidthVariant=Narrow]">
+                    <Setter Property="CornerRadius" Value="24" />
+                </Style>
+                <Style Selector="^[WidthVariant=Wide]">
+                    <Setter Property="CornerRadius" Value="28" />
+                </Style>
+            </Style>
+
+            <Style Selector="^[Size=Large]">
+                <Style Selector="^[WidthVariant=Default]">
+                    <Setter Property="CornerRadius" Value="48" />
+                </Style>
+                <Style Selector="^[WidthVariant=Narrow]">
+                    <Setter Property="CornerRadius" Value="32" />
+                </Style>
+                <Style Selector="^[WidthVariant=Wide]">
+                    <Setter Property="CornerRadius" Value="48" />
+                </Style>
+            </Style>
+
+            <Style Selector="^[Size=ExtraLarge]">
+                <Style Selector="^[WidthVariant=Default]">
+                    <Setter Property="CornerRadius" Value="68" />
+                </Style>
+                <Style Selector="^[WidthVariant=Narrow]">
+                    <Setter Property="CornerRadius" Value="52" />
+                </Style>
+                <Style Selector="^[WidthVariant=Wide]">
+                    <Setter Property="CornerRadius" Value="68" />
+                </Style>
+            </Style>
+        </Style>
+
+        <Style Selector="^[Shape=Square]">
+            <Style Selector="^[Size=ExtraSmall]">
+                <Setter Property="CornerRadius" Value="12" />
+            </Style>
+            <Style Selector="^[Size=Small]">
+                <Setter Property="CornerRadius" Value="12" />
+            </Style>
+            <Style Selector="^[Size=Medium]">
+                <Setter Property="CornerRadius" Value="16" />
+            </Style>
+            <Style Selector="^[Size=Large]">
+                <Setter Property="CornerRadius" Value="28" />
+            </Style>
+            <Style Selector="^[Size=ExtraLarge]">
+                <Setter Property="CornerRadius" Value="28" />
+            </Style>
+        </Style>
+
+        <!--  Elevation  -->
+        <Style Selector="^[Elevation=Level0] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level0}" />
+        </Style>
+        <Style Selector="^[Elevation=Level1] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level1}" />
+        </Style>
+        <Style Selector="^[Elevation=Level2] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level2}" />
+        </Style>
+        <Style Selector="^[Elevation=Level3] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level3}" />
+        </Style>
+        <Style Selector="^[Elevation=Level4] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level4}" />
+        </Style>
+        <Style Selector="^[Elevation=Level5] /template/ Border#PART_Container">
+            <Setter Property="BoxShadow" Value="{DynamicResource Elevation.Level5}" />
+        </Style>
+
+
+        <Style Selector="^[Size=ExtraSmall]:pressed">
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+        <Style Selector="^[Size=Small]:pressed">
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+        <Style Selector="^[Size=Medium]:pressed">
+            <Setter Property="CornerRadius" Value="12" />
+        </Style>
+        <Style Selector="^[Size=Large]:pressed">
+            <Setter Property="CornerRadius" Value="16" />
+        </Style>
+        <Style Selector="^[Size=ExtraLarge]:pressed">
+            <Setter Property="CornerRadius" Value="16" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="{DynamicResource ButtonOnDisabledBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ButtonOnDisabledForegroundBrush}" />
+        </Style>
+
+    </ControlTheme>
+</ResourceDictionary>
